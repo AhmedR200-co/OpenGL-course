@@ -1,0 +1,18 @@
+{
+    "configurations": [
+        {
+            "name": "Win64-MSYS2-ucrt64-GLUT",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "D:/msys64/ucrt64/include",
+                "D:/msys64/ucrt64/include/GL"
+            ],
+            "defines": [ "_WIN32", "WIN32", "WIN64", "FREEGLUT_STATIC" ],
+            "compilerPath": "D:/msys64/ucrt64/bin/gcc.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}

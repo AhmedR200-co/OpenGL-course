@@ -1,0 +1,58 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "GLUT: build (g++ MSYS2 ucrt64)",
+            "type": "shell",
+            "command": "D:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-O2",
+                "-g",
+                "-static",
+                "-I", "D:/msys64/ucrt64/include/GL",
+                "-DFREEGLUT_STATIC",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}.exe",
+                "-l:libfreeglut.a",
+                "-lopengl32",
+                "-lglu32",
+                "-lgdi32",
+                "-luser32",
+                "-lwinmm"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "D:/msys64/ucrt64/bin;${env:PATH}"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "بناء ثابت لأكواد المقرر (#include <glut.h>). الـ -I يضيف مجلد GL حتى يُوجد glut.h. افتح الملف المطلوب أولاً."
+        },
+        {
+            "label": "GLUT: run",
+            "type": "shell",
+            "command": "${fileDirname}/${fileBasenameNoExtension}.exe",
+            "options": {
+                "env": {
+                    "PATH": "D:/msys64/ucrt64/bin;${env:PATH}"
+                }
+            },
+            "dependsOn": "GLUT: build (g++ MSYS2 ucrt64)",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": { "reveal": "always", "panel": "new" },
+            "detail": "يبني ثم يشغّل الملف الحالي."
+        }
+    ]
+}

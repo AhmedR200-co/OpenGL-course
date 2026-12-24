@@ -1,0 +1,14 @@
+# C++ / MinGW build artifacts
+*.exe
+*.o
+*.obj
+*.ilk
+*.pdb
+build/
+bin/
+Debug/
+Release/
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
